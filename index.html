@@ -1,4 +1,4 @@
-<!doctype html>
+﻿<!doctype html>
 <html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Trang điện tử hỗ trợ công tác tư tưởng và thi đua</title><link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;700;800;900&display=swap" rel="stylesheet">
 <link rel="manifest" href="./manifest.json"><meta name="theme-color" content="#06351e"><link rel="apple-touch-icon" href="./icon-192.png"><meta name="apple-mobile-web-app-capable" content="yes">
 <style>
@@ -6,8 +6,93 @@
 body{display:flex;flex-direction:column}main{flex:1;position:relative;isolation:isolate;background:#03432b url('banner.webp') center top/cover no-repeat;display:flex;flex-direction:column;justify-content:space-between;min-height:calc(100svh - 150px)}.hero{padding:2vw 23% 0;text-align:center;min-height:clamp(180px,23vw,390px)}.hero h1,.hero h2,.hero h3{margin:0 0 10px;font-weight:900;text-shadow:0 2px 4px #001b30,0 0 9px #001b30}.hero h1{font-size:clamp(20px,3vw,48px);color:#fff}.hero h2{font-size:clamp(14px,1.65vw,28px);color:#ffe679;background:linear-gradient(#c51d0c,#790800);border:1px solid #ffdf73;border-radius:30px;padding:9px 12px}.hero h3{font-size:clamp(15px,2vw,30px)}.cards{margin-top:0;z-index:1;padding:0 3%;gap:20px}.card img{aspect-ratio:2.1;object-fit:cover}.stats{margin:20px 3%}.stat{background:linear-gradient(#08764cbb,#03402bdd);backdrop-filter:blur(5px)}@media(max-width:760px){main{background-size:auto 100%;background-position:center top}.hero{padding:20px 12px;min-height:200px;background:linear-gradient(#002b4055,transparent)}.cards{width:100%;padding:0 5%;margin:0 auto}.card img{aspect-ratio:2}.stats{margin:20px 5%}}
 .hero h1,.hero h3{display:table;margin:0 auto 12px;padding:8px 24px;color:#ffe7a0!important;background:linear-gradient(180deg,#b51c0c,#780900);border:1px solid #e6c46a;border-radius:30px;font-weight:900;-webkit-text-stroke:0;text-shadow:0 2px 3px #420000;box-shadow:0 4px 8px #00000030;letter-spacing:.3px}.hero h1{font-size:clamp(20px,2.8vw,44px)}.hero h3{font-size:clamp(16px,1.9vw,28px)}@media(max-width:760px){.hero h1,.hero h3{padding:8px 15px;margin-bottom:10px}}
 #installApp{position:fixed;bottom:calc(20px + env(safe-area-inset-bottom,0px));right:20px;z-index:9999;background:linear-gradient(145deg,#08784b,#03432b);color:#ffe7a0;border:2px solid #e6c46a;border-radius:14px;padding:12px 18px;font-family:inherit;font-size:14px;font-weight:800;cursor:pointer;box-shadow:0 4px 15px #00000050}#installApp[hidden]{display:none!important}
-</style></head><body><header><a class="brand" href="index.html"><img src="logo.webp" alt=""><span>ĐẠI ĐỘI 5 – TIỂU ĐOÀN 8 – TRUNG ĐOÀN 18<strong>SƯ ĐOÀN 325</strong></span></a><nav><a href="index.html">⌂ Trang chủ</a><a href="tutuong.html">Công tác tư tưởng</a><a href="thidua.html">Thi đua</a><a href="quantri.html">Quản trị</a></nav></header><main><section class="hero"><h1>TRANG ĐIỆN TỬ HỖ TRỢ</h1><h2>CÔNG TÁC QUẢN LÝ TƯ TƯỞNG VÀ HOẠT ĐỘNG THI ĐUA</h2></section><section class="cards" aria-label="Phân hệ chức năng"><a class="card" href="tutuong.html"><img src="tutuong.webp" alt=""><div class="label"><span class="symbol">★</span>CÔNG TÁC<br>TƯ TƯỞNG</div></a><a class="card" href="thidua.html"><img src="thidua.webp" alt=""><div class="label"><span class="symbol">🏆</span>HOẠT ĐỘNG<br>THI ĐUA</div></a><a class="card" href="quantri.html"><img src="quantri.webp" alt=""><div class="label"><span class="symbol">⚙</span>QUẢN TRỊ<br>HỆ THỐNG</div></a></section><section class="stats"><div class="stat">Phân hệ chức năng<strong>03</strong></div><div class="stat">Tập thể thi đua<strong>—</strong></div><div class="stat">Báo cáo tổng hợp<strong>—</strong></div><div class="stat"><span id="date"></span><strong id="clock"></strong></div></section></main><footer>★ VỮNG VÀNG BẢN LĨNH – ĐOÀN KẾT HIỆP ĐỒNG – HOÀN THÀNH XUẤT SẮC NHIỆM VỤ ★<small>Trung úy Nguyễn Đăng Quân – Chính trị viên phó Đại đội</small></footer><script>function tick(){const d=new Date();document.getElementById('date').textContent=d.toLocaleDateString('vi-VN',{timeZone:'Asia/Ho_Chi_Minh',weekday:'long',day:'2-digit',month:'2-digit',year:'numeric'});document.getElementById('clock').textContent=d.toLocaleTimeString('vi-VN',{timeZone:'Asia/Ho_Chi_Minh',hour12:false})}tick();setInterval(tick,1000);</script>
+</style></head><body><header><a class="brand" href="index.html"><img src="logo.webp" alt=""><span>ĐẠI ĐỘI 5 – TIỂU ĐOÀN 8 – TRUNG ĐOÀN 18<strong>SƯ ĐOÀN 325</strong></span></a><nav><a href="index.html">⌂ Trang chủ</a><a href="tutuong.html">Công tác tư tưởng</a><a href="thidua.html">Thi đua</a><a href="quantri.html">Quản trị</a></nav></header><main><section class="hero"><h1>TRANG ĐIỆN TỬ HỖ TRỢ</h1><h2>CÔNG TÁC QUẢN LÝ TƯ TƯỞNG VÀ HOẠT ĐỘNG THI ĐUA</h2></section><section class="cards" aria-label="Phân hệ chức năng"><a class="card" href="tutuong.html"><img src="tutuong.webp" alt=""><div class="label"><span class="symbol">★</span>CÔNG TÁC<br>TƯ TƯỞNG</div></a><a class="card" href="thidua.html"><img src="thidua.webp" alt=""><div class="label"><span class="symbol">🏆</span>HOẠT ĐỘNG<br>THI ĐUA</div></a><a class="card" href="quantri.html"><img src="quantri.webp" alt=""><div class="label"><span class="symbol">⚙</span>QUẢN TRỊ<br>HỆ THỐNG</div></a></section><section class="stats"><div class="stat">Phân hệ chức năng<strong>03</strong></div><div class="stat">
+    Tập thể dẫn đầu thi đua
+    <strong id="topUnit">Đang tải...</strong>
+</div>
+
+<div class="stat">
+    Điểm thi đua cao nhất
+    <strong id="topScore">—</strong>
+</div><div class="stat"><span id="date"></span><strong id="clock"></strong></div></section></main><footer>★ VỮNG VÀNG BẢN LĨNH – ĐOÀN KẾT HIỆP ĐỒNG – HOÀN THÀNH XUẤT SẮC NHIỆM VỤ ★<small>Trung úy Nguyễn Đăng Quân – Chính trị viên phó Đại đội</small></footer><script>function tick(){const d=new Date();document.getElementById('date').textContent=d.toLocaleDateString('vi-VN',{timeZone:'Asia/Ho_Chi_Minh',weekday:'long',day:'2-digit',month:'2-digit',year:'numeric'});document.getElementById('clock').textContent=d.toLocaleTimeString('vi-VN',{timeZone:'Asia/Ho_Chi_Minh',hour12:false})}tick();setInterval(tick,1000);</script>
 <button id="installApp" type="button" hidden>📲 Cài đặt ứng dụng</button>
 <script>
 (()=>{let promptEvent=null;const btn=document.getElementById('installApp');const ios=/iPad|iPhone|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);const standalone=()=>matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;btn.hidden=standalone();window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();promptEvent=e;btn.hidden=standalone()});if('serviceWorker' in navigator){navigator.serviceWorker.register('./sw.js').catch(e=>console.error('Service Worker:',e))}btn.addEventListener('click',async()=>{if(promptEvent){const p=promptEvent;promptEvent=null;try{await p.prompt();const choice=await p.userChoice;if(choice.outcome==='accepted')btn.hidden=true}catch(e){alert('Không mở được hộp thoại cài đặt. Hãy thử từ menu trình duyệt.')}}else{alert(ios?'Mở bằng Safari, bấm Chia sẻ và chọn Thêm vào màn hình chính.':'Mở menu trình duyệt và chọn Cài đặt ứng dụng hoặc Thêm vào màn hình chính nếu có. Nếu chưa có, kiểm tra manifest và hai file icon.')}});window.addEventListener('appinstalled',()=>{btn.hidden=true;promptEvent=null});})();
+</script><script>
+async function loadThiDuaHome() {
+    const unitEl = document.getElementById("topUnit");
+    const scoreEl = document.getElementById("topScore");
+
+    try {
+        const api = new URL(
+            "https://script.google.com/macros/s/AKfycbxrsp-tNuWTejS9UXV4hVLVZmGGfOAeHuMfW9GPh12AQJ9s5ezHJAnhavqe9zwK8uYWPg/exec"
+        );
+
+        const now = new Date();
+        const date = new Intl.DateTimeFormat("en-US", {
+            timeZone: "Asia/Ho_Chi_Minh",
+            month: "numeric",
+            year: "numeric"
+        }).formatToParts(now);
+
+        api.searchParams.set("action", "summary");
+        api.searchParams.set("month", date.find(p => p.type === "month").value);
+        api.searchParams.set("year", date.find(p => p.type === "year").value);
+
+        const response = await fetch(api.toString(), {
+            cache: "no-store"
+        });
+
+        const result = await response.json();
+
+        if (!response.ok || !result.success) {
+            throw new Error("Lỗi kết nối");
+        }
+
+        const ranking = (result.data || [])
+            .filter(item =>
+                ["DAI_DOI", "ĐẠI ĐỘI", "COMPANY"].includes(
+                    String(
+                        item.level ||
+                        item.CAP_DON_VI ||
+                        item.capDonVi || ""
+                    ).trim().toUpperCase()
+                ) &&
+                item.monthlyScore != null &&
+                item.monthlyScore !== "" &&
+                Number.isFinite(Number(item.monthlyScore))
+            )
+            .sort((a, b) =>
+                Number(b.monthlyScore) -
+                Number(a.monthlyScore)
+            );
+
+        if (!ranking.length) {
+            unitEl.textContent = "Chưa có kết quả";
+            scoreEl.textContent = "—";
+            return;
+        }
+
+        const leader = ranking[0];
+
+        unitEl.textContent =
+            leader.unit ||
+            leader.DON_VI ||
+            leader.name ||
+            leader.TEN_DON_VI || "—";
+
+        scoreEl.textContent =
+            Number(leader.monthlyScore)
+                .toFixed(2)
+                .replace(".", ",") + " điểm";
+
+    } catch (error) {
+        unitEl.textContent = "Chưa kết nối";
+        scoreEl.textContent = "—";
+        console.error(error);
+    }
+}
+
+loadThiDuaHome();
+setInterval(loadThiDuaHome, 60000);
 </script></body></html>
