@@ -1,4 +1,4 @@
-﻿
+
 <!DOCTYPE html>
 <html lang="vi">
 <head>
@@ -516,7 +516,7 @@ footer {
     <div class="page-heading">
         <div>
             <h2>BẢNG ĐIỀU HÀNH THI ĐUA</h2>
-            <p>Theo dõi tình hình chấm điểm và kết quả thi đua toàn đơn vị</p>
+            <p>Theo dõi tình hình chấm điểm và kết quả thi đua Tiểu đoàn 8</p>
         </div>
 
         <div class="controls">
@@ -532,7 +532,7 @@ footer {
         <div class="stat-card">
             <div class="stat-label">TỔNG SỐ ĐƠN VỊ</div>
             <div class="stat-value" id="totalUnits">--</div>
-            <div class="stat-note">Đại đội và Trung đội đang hoạt động</div>
+            <div class="stat-note">Đại đội, Trung đội, Tiểu đội hỏa lực và Tiểu đoàn bộ</div>
         </div>
 
         <div class="stat-card">
@@ -550,14 +550,14 @@ footer {
         <div class="stat-card">
             <div class="stat-label">ĐIỂM THI ĐUA THÁNG</div>
             <div class="stat-value" id="averageScore">--</div>
-            <div class="stat-note">Trung bình điểm tháng của các đơn vị</div>
+            <div class="stat-note">Trung bình điểm tháng đã có của các đầu mối cấp Tiểu đoàn</div>
         </div>
     </section>
 
     <section class="grid-main">
         <div class="panel">
             <div class="panel-head">
-                <h3>📊 KẾT QUẢ THI ĐUA CÁC ĐẠI ĐỘI</h3>
+                <h3>📊 KẾT QUẢ THI ĐUA CẤP TIỂU ĐOÀN</h3>
                 <small id="chartMonth">Theo tháng</small>
             </div>
             <div class="panel-body">
@@ -578,15 +578,15 @@ footer {
             <div class="panel-body">
                 <div class="quick-list">
                     <div class="quick-row">
-                        <span class="quick-label">Đại đội đang hoạt động</span>
+                        <span class="quick-label">Đầu mối cấp Tiểu đoàn đang hoạt động</span>
                         <span class="quick-value" id="companyCount">--</span>
                     </div>
                     <div class="quick-row">
-                        <span class="quick-label">Trung đội đang hoạt động</span>
+                        <span class="quick-label">Bộ phận trực thuộc Đại đội đang hoạt động</span>
                         <span class="quick-value" id="platoonCount">--</span>
                     </div>
                     <div class="quick-row">
-                        <span class="quick-label">Phiếu Trực ban hôm nay</span>
+                        <span class="quick-label">Đầu mối cần chấm trực tiếp</span>
                         <span class="quick-value" id="directCount">--</span>
                     </div>
                     <div class="quick-row">
@@ -608,7 +608,7 @@ footer {
 
     <section class="panel">
         <div class="panel-head">
-            <h3>🏅 BẢNG THEO DÕI KẾT QUẢ ĐẠI ĐỘI</h3>
+            <h3>🏅 BẢNG THEO DÕI ĐẠI ĐỘI VÀ TIỂU ĐOÀN BỘ</h3>
             <small id="companyTableNote">Điểm tháng</small>
         </div>
         <div class="table-wrap">
@@ -616,7 +616,7 @@ footer {
                 <thead>
                     <tr>
                         <th style="width:65px">XẾP HẠNG</th>
-                        <th>ĐẠI ĐỘI</th>
+                        <th>ĐƠN VỊ</th>
                         <th>ĐIỂM THÁNG</th>
                         <th>SỐ TUẦN ĐÃ HOÀN THÀNH</th>
                         <th>TÌNH TRẠNG</th>
@@ -631,7 +631,7 @@ footer {
 
     <section class="panel">
         <div class="panel-head">
-            <h3>📋 KẾT QUẢ THEO DÕI TRUNG ĐỘI</h3>
+            <h3>📋 KẾT QUẢ TRUNG ĐỘI VÀ TIỂU ĐỘI HỎA LỰC</h3>
             <small id="platoonTableNote">Điểm tháng</small>
         </div>
         <div class="table-wrap">
@@ -639,8 +639,8 @@ footer {
                 <thead>
                     <tr>
                         <th style="width:65px">XẾP HẠNG</th>
-                        <th>TRUNG ĐỘI</th>
-                        <th>ĐẠI ĐỘI</th>
+                        <th>BỘ PHẬN</th>
+                        <th>ĐẠI ĐỘI TRỰC THUỘC</th>
                         <th>ĐIỂM THÁNG</th>
                         <th>SỐ TUẦN ĐÃ HOÀN THÀNH</th>
                         <th>TÌNH TRẠNG</th>
@@ -656,7 +656,7 @@ footer {
     <section class="panel">
         <div class="panel-head">
             <h3>⚠️ CÁC ĐƠN VỊ CHƯA CHẤM ĐIỂM HÔM NAY</h3>
-            <small>Danh sách đơn vị chưa có phiếu chấm trong ngày</small>
+            <small>Danh sách đầu mối chấm trực tiếp chưa có phiếu trong ngày</small>
         </div>
         <div class="panel-body">
             <div id="missingUnits" class="quick-list">
@@ -772,7 +772,7 @@ async function loadDashboard() {
 
         const results = await Promise.all([
             apiGet({ action: "unitsAll" }),
-            apiGet({ action: "list", date: today }),
+            apiGet({ action: "list", date: today, method: "TO_THI_DUA" }),
             apiGet({ action: "summary", month, year, level: "ALL" })
         ]);
 
@@ -804,23 +804,16 @@ function renderDashboard(monthValue) {
     const companies = activeUnits.filter(u => u.level === "DAI_DOI");
     const platoons = activeUnits.filter(u => u.level === "TRUNG_DOI");
 
-    const doneNames = new Set(todayScores.map(s => s.unit));
-    const doneCount = activeUnits.filter(u => doneNames.has(u.name)).length;
-    const missing = activeUnits.filter(u => !doneNames.has(u.name));
-
-    const directCount = todayScores.filter(s =>
-        String(s.method).toUpperCase() === "TRUC_BAN"
-    ).length;
-
-    const teamCount = todayScores.filter(s =>
-        String(s.method).toUpperCase() === "TO_THI_DUA"
-    ).length;
-
-    const validMonthly = monthlyData.filter(d =>
-        d.monthlyScore !== null &&
-        d.monthlyScore !== undefined &&
-        d.monthlyScore !== ""
-    );
+    const directUnits = activeUnits.filter(u => u.level === "TRUNG_DOI" || u.name === "Tiểu đoàn bộ");
+    const directNames = new Set(directUnits.map(u => u.name));
+    const validToday = todayScores.filter(s => directNames.has(s.unit));
+    const doneNames = new Set(validToday.map(s => s.unit));
+    const doneCount = doneNames.size;
+    const missing = directUnits.filter(u => !doneNames.has(u.name));
+    const directCount = directUnits.length;
+    const teamCount = validToday.length;
+    const validMonthly = monthlyData.filter(d => d.level === "DAI_DOI" &&
+        d.monthlyScore !== null && d.monthlyScore !== undefined && d.monthlyScore !== "");
 
     const avg = validMonthly.length
         ? validMonthly.reduce((sum, d) => sum + numberValue(d.monthlyScore), 0) / validMonthly.length
@@ -828,7 +821,7 @@ function renderDashboard(monthValue) {
 
     document.getElementById("totalUnits").textContent = activeUnits.length;
     document.getElementById("doneUnits").textContent = doneCount;
-    document.getElementById("totalForms").textContent = todayScores.length;
+    document.getElementById("totalForms").textContent = validToday.length;
     document.getElementById("averageScore").textContent =
         avg === null ? "--" : formatScore(avg);
 
@@ -838,8 +831,8 @@ function renderDashboard(monthValue) {
     document.getElementById("teamCount").textContent = teamCount;
     document.getElementById("notDoneCount").textContent = missing.length;
 
-    const progress = activeUnits.length
-        ? Math.round(doneCount / activeUnits.length * 100)
+    const progress = directUnits.length
+        ? Math.round(doneCount / directUnits.length * 100)
         : 0;
 
     document.getElementById("progressText").textContent = progress + "%";
@@ -862,7 +855,7 @@ function renderCompanyChart(data) {
     const el = document.getElementById("companyChart");
 
     if (!data.length) {
-        el.innerHTML = '<div class="empty">Chưa có dữ liệu Đại đội trong tháng này.</div>';
+        el.innerHTML = '<div class="empty">Chưa có dữ liệu cấp Tiểu đoàn trong tháng này.</div>';
         return;
     }
 
@@ -922,7 +915,7 @@ function renderCompanyTable(data) {
     );
 
     if (!sorted.length) {
-        el.innerHTML = '<tr><td colspan="5" class="empty">Chưa có dữ liệu Đại đội.</td></tr>';
+        el.innerHTML = '<tr><td colspan="5" class="empty">Chưa có dữ liệu cấp Tiểu đoàn.</td></tr>';
         return;
     }
 
@@ -931,7 +924,7 @@ function renderCompanyTable(data) {
             <td><span class="${rankClass(index)}">${index + 1}</span></td>
             <td><strong>${escapeHTML(item.unit)}</strong></td>
             <td class="score">${formatScore(item.monthlyScore)}</td>
-            <td>${numberValue(item.completedWeeks)}/4 tuần</td>
+            <td>${numberValue(item.completedWeeks)}/${item.totalWeeks ?? "--"} tuần</td>
             <td>${statusHTML(item)}</td>
         </tr>
     `).join("");
@@ -945,7 +938,7 @@ function renderPlatoonTable(data) {
     );
 
     if (!sorted.length) {
-        el.innerHTML = '<tr><td colspan="6" class="empty">Chưa có dữ liệu Trung đội.</td></tr>';
+        el.innerHTML = '<tr><td colspan="6" class="empty">Chưa có dữ liệu bộ phận trực thuộc.</td></tr>';
         return;
     }
 
@@ -953,9 +946,9 @@ function renderPlatoonTable(data) {
         <tr>
             <td><span class="${rankClass(index)}">${index + 1}</span></td>
             <td><strong>${escapeHTML(item.unit)}</strong></td>
-            <td>${escapeHTML(item.parent || "--")}</td>
+            <td>${escapeHTML(allUnits.find(u => u.id === item.parent)?.name || item.parent || "--")}</td>
             <td class="score">${formatScore(item.monthlyScore)}</td>
-            <td>${numberValue(item.completedWeeks)}/4 tuần</td>
+            <td>${numberValue(item.completedWeeks)}/${item.totalWeeks ?? "--"} tuần</td>
             <td>${statusHTML(item)}</td>
         </tr>
     `).join("");
@@ -967,7 +960,7 @@ function renderMissingUnits(data) {
     if (!data.length) {
         el.innerHTML = `
             <div class="quick-row">
-                <span class="quick-label">Tất cả đơn vị đã có phiếu chấm hôm nay.</span>
+                <span class="quick-label">Tất cả đầu mối cần chấm trực tiếp đã có phiếu hôm nay.</span>
                 <span class="pill pill-green">Đã chấm</span>
             </div>
         `;
@@ -979,7 +972,7 @@ function renderMissingUnits(data) {
             <span>
                 <strong>${escapeHTML(unit.name)}</strong>
                 <span class="quick-label">
-                    · ${unit.level === "DAI_DOI" ? "Đại đội" : "Trung đội"}
+                    · ${unit.name === "Tiểu đoàn bộ" ? "Cấp Tiểu đoàn" : escapeHTML(allUnits.find(u => u.id === unit.parent)?.name || "Bộ phận trực thuộc")}
                 </span>
             </span>
             <span class="pill pill-red">Chưa có phiếu</span>
