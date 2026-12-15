@@ -1747,7 +1747,7 @@ function showPersonForm(person=null){
  ${field('SucKhoe','Tình trạng sức khỏe',person?.SucKhoe)}
  </div><h4 style="margin:18px 0 12px;color:#07543e">II. THÔNG TIN QUÂN NGŨ, ĐƠN VỊ</h4><div class="form-grid">
  ${field('CapBac','Cấp bậc',person?.CapBac)}${field('ChucVu','Chức vụ',person?.ChucVu)}
- ${field('DonVi','Đơn vị',donVi)}${selectField('TrungDoi','Trung đội',person?.TrungDoi,['Trung đội 7','Trung đội 8','Trung đội 9'])}
+ ${field('DonVi','Đơn vị',donVi)}${selectField('TrungDoi','Trung đội',person?.TrungDoi,['Trung đội 1','Trung đội 2','Trung đội 3','bộ phận hỏa lực'])}
  ${field('TieuDoi','Tiểu đội',person?.TieuDoi)}${field('NgayNhapNgu','Ngày nhập ngũ',person?.NgayNhapNgu,'date')}
  <label class="form-field">Trạng thái<select name="TrangThai"><option value="Đang công tác" ${(!person||person?.TrangThai==='Đang công tác')?'selected':''}>Đang công tác</option><option value="Đã ngừng công tác" ${person?.TrangThai==='Đã ngừng công tác'?'selected':''}>Đã ngừng công tác</option></select></label>
  </div><h4 style="margin:18px 0 12px;color:#07543e">III. THÔNG TIN GIA ĐÌNH</h4><div class="form-grid">
@@ -1912,7 +1912,7 @@ function renderAssessmentAnalytics(rows,people,from,to,showHierarchy){
  const perPerson={};snapshots.forEach(x=>{(perPerson[x.MaQN]??=[]).push(x);});
  const comparisonRows=Object.values(perPerson).map(a=>({...a[0],Diem:a.reduce((sum,x)=>sum+x.Diem,0)/a.length,SoNgay:a.length}));
  if(showHierarchy){
-  const platoons=['Trung đội 7','Trung đội 8','Trung đội 9'];
+  const platoons=['Trung đội 1','Trung đội 2','Trung đội 3','Bộ phận hỏa lực'];
   const groups=platoons.map(t=>{const a=comparisonRows.filter(x=>{const z=String(x.TrungDoi).toLocaleLowerCase('vi').replace(/đ/g,'d').replace(/[^a-z0-9]/g,'');const n=t.toLocaleLowerCase('vi').replace(/đ/g,'d').replace(/[^a-z0-9]/g,'').replace('trungdoi','');return z===n||z.endsWith(n)||z.includes('trungdoi'+n);});return {name:t,rows:a,avg:a.length?a.reduce((s,x)=>s+x.Diem,0)/a.length:0};});
   const bars = groups.map(g => {
   const v = Math.max(0, Math.min(10, Number(g.avg) || 0));
