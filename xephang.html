@@ -275,7 +275,7 @@ footer {text-align:center;color:#89948c;font-size:11px;padding:10px 15px 25px}
     <div class="page-heading">
         <div>
             <h2>BẢNG XẾP HẠNG THI ĐUA</h2>
-            <p id="pageDescription">Biểu đồ so sánh kết quả thi đua các Đại đội và Trung đội</p>
+            <p id="pageDescription">Biểu đồ so sánh kết quả thi đua các Đại đội và Tiểu đoàn bộ và Trung đội</p>
             <div class="heading-mark"></div>
         </div>
     </div>
@@ -318,7 +318,7 @@ footer {text-align:center;color:#89948c;font-size:11px;padding:10px 15px 25px}
         <div class="stat-card">
             <div class="stat-label">Tổng số đơn vị</div>
             <div class="stat-value" id="totalUnits">0</div>
-            <div class="stat-note">Đại đội và Trung đội</div>
+            <div class="stat-note">Đại đội, Tiểu đoàn bộ và các bộ phận trực thuộc</div>
         </div>
 
         <div class="stat-card">
@@ -347,8 +347,8 @@ footer {text-align:center;color:#89948c;font-size:11px;padding:10px 15px 25px}
                 <div class="chart-title-row">
                     <div class="chart-icon">📊</div>
                     <div>
-                        <h3>XẾP HẠNG THI ĐUA CẤP ĐẠI ĐỘI</h3>
-                        <p id="companyChartSubtitle">So sánh điểm giữa các Đại đội</p>
+                        <h3>XẾP HẠNG THI ĐUA CẤP ĐẠI ĐỘI / TIỂU ĐOÀN BỘ</h3>
+                        <p id="companyChartSubtitle">So sánh điểm giữa các Đại đội và Tiểu đoàn bộ</p>
                     </div>
                 </div>
             </div>
@@ -363,8 +363,8 @@ footer {text-align:center;color:#89948c;font-size:11px;padding:10px 15px 25px}
                 <div class="chart-title-row">
                     <div class="chart-icon gold">📊</div>
                     <div>
-                        <h3>XẾP HẠNG THI ĐUA CẤP TRUNG ĐỘI</h3>
-                        <p id="platoonChartSubtitle">So sánh điểm giữa các Trung đội</p>
+                        <h3>XẾP HẠNG THI ĐUA CẤP TRUNG ĐỘI / TIỂU ĐỘI HỎA LỰC</h3>
+                        <p id="platoonChartSubtitle">So sánh điểm giữa các Trung đội và Tiểu đội hỏa lực</p>
                     </div>
                 </div>
             </div>
@@ -382,12 +382,12 @@ footer {text-align:center;color:#89948c;font-size:11px;padding:10px 15px 25px}
             <span id="topPeriodLabel"></span>
         </div>
 
-        <div class="top-section-label">XẾP HẠNG CẤP ĐẠI ĐỘI</div>
+        <div class="top-section-label">XẾP HẠNG CẤP ĐẠI ĐỘI / TIỂU ĐOÀN BỘ</div>
         <div class="top-three" id="topCompany">
             <div class="empty-row">Đang tải dữ liệu...</div>
         </div>
 
-        <div class="top-section-label">XẾP HẠNG CẤP TRUNG ĐỘI</div>
+        <div class="top-section-label">XẾP HẠNG CẤP TRUNG ĐỘI / TIỂU ĐỘI HỎA LỰC</div>
         <div class="top-three" id="topPlatoon">
             <div class="empty-row">Đang tải dữ liệu...</div>
         </div>
@@ -397,9 +397,9 @@ footer {text-align:center;color:#89948c;font-size:11px;padding:10px 15px 25px}
             Chỉ sử dụng điểm chấm của Tổ thi đua. Điểm ngày Trung đội là trung bình cộng
             các phiếu Tổ thi đua trong ngày. Điểm tuần là trung bình các ngày có chấm.
             Điểm tháng là trung bình các tuần có kết quả chấm.<br>
-            Đại đội không có phiếu chấm riêng, điểm Đại đội được tổng hợp từ 3 Trung đội trực thuộc.
-            Trung đội chưa có điểm được tính là 0 khi tổng hợp điểm Đại đội và Đại đội luôn chia cho 3.
-            Xếp hạng Đại đội và Trung đội được thực hiện riêng biệt.
+            Đại đội tổng hợp từ 4 bộ phận trực thuộc; Tiểu đoàn bộ chấm điểm trực tiếp.
+            Bộ phận chưa có điểm tính là 0; điểm Đại đội luôn chia cho 4.
+            Xếp hạng cấp Tiểu đoàn và các bộ phận trực thuộc Đại đội được thực hiện riêng biệt.
         </div>
     </section>
 
@@ -409,7 +409,7 @@ footer {text-align:center;color:#89948c;font-size:11px;padding:10px 15px 25px}
 
 <script>
 
-const API_URL = "https://script.google.com/macros/s/AKfycbxrsp-tNuWTejS9UXV4hVLVZmGGfOAeHuMfW9GPh12AQJ9s5ezHJAnhavqe9zwK8uYWPg/exec";
+const API_URL = "https://script.google.com/macros/s/AKfycbzzTg5txexv2vqqe8CCoyLdHET4jppl3ig0_AOGHb7Jv_HPzTgQ3sjveuO9_Y52s9h5kA/exec";
 
 let currentMode = "day";
 let allUnits = [];
@@ -519,60 +519,18 @@ async function apiGet(params) {
 /* =========================
    XÁC ĐỊNH QUAN HỆ ĐẠI ĐỘI - TRUNG ĐỘI
 
-   Đại đội 1: Trung đội 1, 2, 3
-   Đại đội 2: Trung đội 4, 5, 6
-   Đại đội 3: Trung đội 7, 8, 9
-
-   Không sử dụng trường parent trong Google Sheets
-   để tránh dữ liệu parent khai báo nhầm.
+   Sử dụng quan hệ parent trong danh mục đơn vị Tiểu đoàn 8.
 ========================= */
 
-function getPlatoonNumber(unitName) {
-    const match = String(unitName || "").match(/trung\s*đội\s*(\d+)/i);
-    return match ? Number(match[1]) : null;
-}
-
-function getCompanyNumber(companyName) {
-    const match = String(companyName || "").match(/đại\s*đội\s*(\d+)/i);
-    return match ? Number(match[1]) : null;
-}
-
+function isHQ(name) { return name === "Tiểu đoàn bộ"; }
 function getCompanyForPlatoon(platoon) {
-    const number = getPlatoonNumber(platoon.unit);
-
-    if (!number || number < 1 || number > 9) return null;
-
-    const companyNumber = Math.ceil(number / 3);
-
-    return allUnits.find(unit =>
-        unit.level === "DAI_DOI" &&
-        getCompanyNumber(unit.unit) === companyNumber
-    ) || null;
+    const team = allUnits.find(u => u.unit === platoon.unit);
+    return allUnits.find(u => u.level === "DAI_DOI" && !isHQ(u.unit) && u.id === team?.parent) || null;
 }
-
 function getChildren(company) {
-    const companyNumber = getCompanyNumber(company.unit);
-
-    if (!companyNumber) return [];
-
-    const firstNumber = (companyNumber - 1) * 3 + 1;
-    const lastNumber = firstNumber + 2;
-
-    return allUnits
-        .filter(unit => {
-            if (unit.level !== "TRUNG_DOI" || unit.status !== "ACTIVE") {
-                return false;
-            }
-
-            const number = getPlatoonNumber(unit.unit);
-
-            return number >= firstNumber && number <= lastNumber;
-        })
-        .sort((a, b) =>
-            getPlatoonNumber(a.unit) - getPlatoonNumber(b.unit)
-        );
+    return allUnits.filter(u => u.level === "TRUNG_DOI" && u.parent === company.id)
+        .sort((a,b) => a.unit.localeCompare(b.unit,"vi",{numeric:true}));
 }
-
 
 /* =========================
    KHỞI TẠO BỘ LỌC
@@ -689,20 +647,20 @@ function changeMode(mode) {
         $("pageDescription").textContent = "Xếp hạng kết quả thi đua theo ngày";
         $("scoredNote").textContent = "Đã có điểm trong ngày";
         $("completedNote").textContent = "Đơn vị có kết quả trong ngày";
-        $("companyChartSubtitle").textContent = "So sánh điểm ngày giữa các Đại đội";
-        $("platoonChartSubtitle").textContent = "So sánh điểm ngày giữa các Trung đội";
+        $("companyChartSubtitle").textContent = "So sánh điểm ngày giữa các Đại đội và Tiểu đoàn bộ";
+        $("platoonChartSubtitle").textContent = "So sánh điểm ngày giữa các Trung đội và Tiểu đội hỏa lực";
     } else if (mode === "week") {
         $("pageDescription").textContent = "Xếp hạng kết quả thi đua theo tuần";
         $("scoredNote").textContent = "Đã có điểm trong tuần";
         $("completedNote").textContent = "Đơn vị đủ điều kiện có điểm tuần";
-        $("companyChartSubtitle").textContent = "So sánh điểm tuần giữa các Đại đội";
-        $("platoonChartSubtitle").textContent = "So sánh điểm tuần giữa các Trung đội";
+        $("companyChartSubtitle").textContent = "So sánh điểm tuần giữa các Đại đội và Tiểu đoàn bộ";
+        $("platoonChartSubtitle").textContent = "So sánh điểm tuần giữa các Trung đội và Tiểu đội hỏa lực";
     } else {
         $("pageDescription").textContent = "Xếp hạng kết quả thi đua theo tháng";
         $("scoredNote").textContent = "Đã có điểm trong tháng";
         $("completedNote").textContent = "Đủ tất cả các tuần thi đua";
-        $("companyChartSubtitle").textContent = "So sánh điểm tháng giữa các Đại đội";
-        $("platoonChartSubtitle").textContent = "So sánh điểm tháng giữa các Trung đội";
+        $("companyChartSubtitle").textContent = "So sánh điểm tháng giữa các Đại đội và Tiểu đoàn bộ";
+        $("platoonChartSubtitle").textContent = "So sánh điểm tháng giữa các Trung đội và Tiểu đội hỏa lực";
     }
 
     loadRanking();
@@ -750,8 +708,7 @@ async function loadDailyRanking() {
     const result = await apiGet({
         action:"list",
         date:date,
-        method:"TO_THI_DUA",
-        level:"TRUNG_DOI"
+        method:"TO_THI_DUA"
     });
 
     const records = Array.isArray(result.data) ? result.data : [];
@@ -784,11 +741,15 @@ async function loadDailyRanking() {
     });
 
     const companyResults = activeCompanies.map(company => {
+        if (isHQ(company.unit)) {
+            const direct = records.filter(r => r.unit === company.unit && r.method === "TO_THI_DUA");
+            return {unitId:company.id, unit:company.unit, level:"DAI_DOI", score:direct.length ? direct.reduce((sum,r)=>sum+num(r.average),0)/direct.length : null, complete:direct.length>0, children:[]};
+        }
         const children = getChildren(company);
 
         const childResults = [];
 
-        for (let i = 0; i < 3; i++) {
+        for (let i = 0; i < 4; i++) {
             const child = children[i] || null;
 
             const childResult = child
@@ -796,7 +757,7 @@ async function loadDailyRanking() {
                 : null;
 
             childResults.push({
-                unit: child ? child.unit : "Trung đội chưa khai báo",
+                unit: child ? child.unit : "Bộ phận chưa khai báo",
                 score: childResult && childResult.score !== null
                     ? childResult.score
                     : 0,
@@ -805,7 +766,7 @@ async function loadDailyRanking() {
         }
 
         const hasAnyScore = childResults.some(item => item.complete);
-        const companyScore = childResults.reduce((sum, item) => sum + item.score, 0) / 3;
+        const companyScore = childResults.reduce((sum, item) => sum + item.score, 0) / 4;
 
         return {
             unitId: company.id,
@@ -862,7 +823,7 @@ async function loadWeeklyRanking() {
             score: result.weeklyScore === null || result.weeklyScore === undefined
                 ? null
                 : num(result.weeklyScore),
-            complete: unit.level === "DAI_DOI"
+            complete: unit.level === "DAI_DOI" && !isHQ(unit.unit)
                 ? Array.isArray(result.children) && result.children.some(child => child.complete === true)
                 : result.complete === true,
             allComplete: result.complete === true,
@@ -910,7 +871,7 @@ async function loadMonthlyRanking() {
                 unit: item.unit,
                 level: "DAI_DOI",
                 parent: item.parent || "",
-                score: hasAnyChildScore ? num(item.monthlyScore) : null,
+                score: (hasAnyChildScore || (isHQ(item.unit) && item.monthlyScore != null)) ? num(item.monthlyScore) : null,
                 complete: item.complete === true,
                 completedWeeks: item.completedWeeks,
                 totalWeeks: item.totalWeeks,
@@ -1181,7 +1142,7 @@ function renderTopGroup(data, containerId) {
     }
 
     $(containerId).innerHTML = leaders.map((item, index) => {
-        let parentText = "Tổng hợp từ 3 Trung đội trực thuộc";
+        let parentText = isHQ(item.unit) ? "Chấm điểm trực tiếp" : "Tổng hợp từ 4 bộ phận trực thuộc";
 
         if (item.level === "TRUNG_DOI") {
             const correctCompany = getCompanyForPlatoon(item);

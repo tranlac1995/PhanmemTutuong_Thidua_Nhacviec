@@ -254,7 +254,7 @@ footer {text-align:center;padding:20px;color:#87948b;font-size:11px}
 <main class="container">
     <div class="page-heading">
         <h2>BÁO CÁO TỔNG HỢP KẾT QUẢ THI ĐUA</h2>
-        <p>Theo dõi, thống kê và tổng hợp kết quả thi đua của các Đại đội và Trung đội.</p>
+        <p>Theo dõi, thống kê và tổng hợp kết quả thi đua của các Đại đội, Tiểu đoàn bộ, Trung đội và Tiểu đội hỏa lực.</p>
     </div>
 
     <section class="card filter-card">
@@ -313,8 +313,8 @@ footer {text-align:center;padding:20px;color:#87948b;font-size:11px}
                 <label for="unitFilter">Đối tượng thống kê</label>
                 <select id="unitFilter">
                     <option value="ALL">Tất cả đơn vị</option>
-                    <option value="DAI_DOI">Các Đại đội</option>
-                    <option value="TRUNG_DOI">Các Trung đội</option>
+                    <option value="DAI_DOI">Đại đội và Tiểu đoàn bộ</option>
+                    <option value="TRUNG_DOI">Trung đội và Tiểu đội hỏa lực</option>
                 </select>
             </div>
         </div>
@@ -372,7 +372,7 @@ footer {text-align:center;padding:20px;color:#87948b;font-size:11px}
                 </div>
                 <div class="summary-item">
                     <strong>Phạm vi thống kê</strong>
-                    <span>Các Đại đội và Trung đội trực thuộc.</span>
+                    <span>4 Đại đội, Tiểu đoàn bộ và 16 bộ phận trực thuộc.</span>
                 </div>
             </div>
         </section>
@@ -422,15 +422,60 @@ footer {text-align:center;padding:20px;color:#87948b;font-size:11px}
    CẤU HÌNH
 ===================================================== */
 
-const API_URL = "https://script.google.com/macros/s/AKfycbxrsp-tNuWTejS9UXV4hVLVZmGGfOAeHuMfW9GPh12AQJ9s5ezHJAnhavqe9zwK8uYWPg/exec";
+const API_URL = "https://script.google.com/macros/s/AKfycbzzTg5txexv2vqqe8CCoyLdHET4jppl3ig0_AOGHb7Jv_HPzTgQ3sjveuO9_Y52s9h5kA/exec";
 
 const COMPANIES = [
-    {name:"Đại đội 1",level:"DAI_DOI",teams:["Trung đội 1","Trung đội 2","Trung đội 3"]},
-    {name:"Đại đội 2",level:"DAI_DOI",teams:["Trung đội 4","Trung đội 5","Trung đội 6"]},
-    {name:"Đại đội 3",level:"DAI_DOI",teams:["Trung đội 7","Trung đội 8","Trung đội 9"]}
+  {
+    "name": "Đại đội 5",
+    "level": "DAI_DOI",
+    "teams": [
+      "Trung đội 1",
+      "Trung đội 2",
+      "Trung đội 3",
+      "Tiểu đội hỏa lực 1"
+    ]
+  },
+  {
+    "name": "Đại đội 6",
+    "level": "DAI_DOI",
+    "teams": [
+      "Trung đội 4",
+      "Trung đội 5",
+      "Trung đội 6",
+      "Tiểu đội hỏa lực 2"
+    ]
+  },
+  {
+    "name": "Đại đội 7",
+    "level": "DAI_DOI",
+    "teams": [
+      "Trung đội 7",
+      "Trung đội 8",
+      "Trung đội 9",
+      "Tiểu đội hỏa lực 3"
+    ]
+  },
+  {
+    "name": "Đại đội 8",
+    "level": "DAI_DOI",
+    "teams": [
+      "Trung đội 10",
+      "Trung đội 11",
+      "Trung đội 12",
+      "Tiểu đội hỏa lực 4"
+    ]
+  },
+  {
+    "name": "Tiểu đoàn bộ",
+    "level": "DAI_DOI",
+    "teams": [
+      "Tiểu đoàn bộ"
+    ],
+    "direct": true
+  }
 ];
-
 const TEAMS = COMPANIES.flatMap(company=>company.teams);
+const SUBUNITS = TEAMS.filter(name=>name!=="Tiểu đoàn bộ");
 
 let reportData = [];
 let allReportRows = [];
@@ -647,16 +692,16 @@ function buildCompanyRows(teamScores,companyCounts={}) {
         return {
             unit:company.name,
             level:"DAI_DOI",
-            score:hasAny?roundScore(values.reduce((a,b)=>a+b,0)/3):null,
+            score:hasAny?roundScore(values.reduce((a,b)=>a+b,0)/company.teams.length):null,
             count:companyCounts[company.name]??0,
-            total:3,
+            total:company.teams.length,
             complete:hasAny
         };
     });
 }
 
 function buildTeamRows(teamScores,counts={},totals={}) {
-    return TEAMS.map(name=>{
+    return SUBUNITS.map(name=>{
         const score=teamScores[name]??null;
 
         return {
@@ -690,8 +735,7 @@ async function loadDayReport() {
     const result=await apiGet({
         action:"list",
         date,
-        method:"TO_THI_DUA",
-        level:"TRUNG_DOI"
+        method:"TO_THI_DUA"
     });
 
     const records=getArray(result);
@@ -723,11 +767,11 @@ async function loadDayReport() {
         period:`Ngày ${formatDate(date)}`,
         countLabel:"SỐ NGÀY CÓ ĐIỂM",
         description:
-            "Điểm ngày của Trung đội là trung bình cộng các phiếu chấm Tổ thi đua trong ngày. "+
-            "Điểm Đại đội bằng tổng điểm 3 Trung đội chia 3; Trung đội chưa có điểm được tính 0.",
+            "Điểm ngày của đơn vị chấm trực tiếp là trung bình cộng các phiếu chấm Tổ thi đua trong ngày. "+
+            "Điểm Đại đội bằng tổng điểm 4 bộ phận chia 4; Bộ phận chưa có điểm được tính 0. Tiểu đoàn bộ lấy điểm trực tiếp.",
         details:[
-            ["Cách tính điểm","Trung bình các phiếu chấm trong ngày đối với từng Trung đội."],
-            ["Cách tính Đại đội","Trung bình cộng điểm của 3 Trung đội trực thuộc; Trung đội chưa có điểm tính 0."]
+            ["Cách tính điểm","Trung bình các phiếu chấm trong ngày đối với từng đơn vị chấm trực tiếp."],
+            ["Cách tính Đại đội","Trung bình cộng điểm của 4 bộ phận trực thuộc; Bộ phận chưa có điểm tính 0. Tiểu đoàn bộ lấy điểm trực tiếp."]
         ]
     };
 }
@@ -812,11 +856,11 @@ async function loadWeekReport() {
         period:`Tuần ${week} - Tháng ${String(month).padStart(2,"0")}/${year}`,
         countLabel:"SỐ NGÀY CÓ ĐIỂM",
         description:
-            "Điểm tuần của Trung đội là trung bình cộng điểm các ngày có kết quả trong tuần. "+
-            "Điểm Đại đội bằng tổng điểm 3 Trung đội chia 3; Trung đội chưa có điểm được tính 0.",
+            "Điểm tuần của đơn vị chấm trực tiếp là trung bình cộng điểm các ngày có kết quả trong tuần. "+
+            "Điểm Đại đội bằng tổng điểm 4 bộ phận chia 4; Bộ phận chưa có điểm được tính 0. Tiểu đoàn bộ lấy điểm trực tiếp.",
         details:[
             ["Cách tính điểm","Trung bình cộng các ngày có kết quả chấm điểm trong tuần."],
-            ["Cách tính Đại đội","Trung bình cộng điểm tuần của 3 Trung đội trực thuộc; Trung đội chưa có điểm tính 0."]
+            ["Cách tính Đại đội","Trung bình cộng điểm tuần của 4 bộ phận trực thuộc; Bộ phận chưa có điểm tính 0. Tiểu đoàn bộ lấy điểm trực tiếp."]
         ]
     };
 }
@@ -841,9 +885,9 @@ async function loadMonthReport() {
 
     items.forEach(item=>{
         const name=getUnitName(item);
-        if (!name) return;
+        if (!COMPANIES.some(c=>c.name===name) && !SUBUNITS.includes(name)) return;
 
-        const level=item.level||(name.startsWith("Đại đội")?"DAI_DOI":"TRUNG_DOI");
+        const level=item.level||((name.startsWith("Đại đội")||name==="Tiểu đoàn bộ")?"DAI_DOI":"TRUNG_DOI");
         if (level!=="DAI_DOI" && level!=="TRUNG_DOI") return;
 
         const score=findNumber(item.monthlyScore);
@@ -874,7 +918,7 @@ async function loadMonthReport() {
         }
 
         company.teams.forEach(name=>{
-            if (!existing.has(name)) {
+            if (!company.direct && !existing.has(name)) {
                 rows.push({
                     unit:name,level:"TRUNG_DOI",
                     score:null,count:0,total:totalWeeks,complete:false
@@ -888,11 +932,11 @@ async function loadMonthReport() {
         period:`Tháng ${String(month).padStart(2,"0")}/${year}`,
         countLabel:"SỐ TUẦN CÓ ĐIỂM",
         description:
-            "Điểm tháng của Trung đội là trung bình cộng điểm các tuần có kết quả trong tháng. "+
-            "Điểm Đại đội được tổng hợp từ 3 Trung đội trực thuộc; Trung đội chưa có điểm tính 0.",
+            "Điểm tháng của đơn vị chấm trực tiếp là trung bình cộng điểm các tuần có kết quả trong tháng. "+
+            "Điểm Đại đội được tổng hợp từ 4 bộ phận trực thuộc; Bộ phận chưa có điểm tính 0. Tiểu đoàn bộ lấy điểm trực tiếp.",
         details:[
             ["Cách tính điểm","Trung bình cộng điểm các tuần có kết quả chấm điểm trong tháng."],
-            ["Cách tính Đại đội","Trung bình cộng điểm tháng của 3 Trung đội trực thuộc; Trung đội chưa có điểm tính 0."]
+            ["Cách tính Đại đội","Trung bình cộng điểm tháng của 4 bộ phận trực thuộc; Bộ phận chưa có điểm tính 0. Tiểu đoàn bộ lấy điểm trực tiếp."]
         ]
     };
 }
@@ -918,7 +962,7 @@ async function loadYearReport() {
                 return {month,items:getArray(result)};
             } catch (error) {
                 console.warn("Không lấy được dữ liệu tháng",month,error);
-                return {month,items:[]};
+                throw new Error("Không tải được báo cáo tháng "+month+": "+error.message);
             }
         })
     );
@@ -964,14 +1008,14 @@ async function loadYearReport() {
         return {
             unit:company.name,
             level:"DAI_DOI",
-            score:hasAny?roundScore(scores.reduce((a,b)=>a+b,0)/3):null,
+            score:hasAny?roundScore(scores.reduce((a,b)=>a+b,0)/company.teams.length):null,
             count:monthsWithData,
             total:12,
             complete:hasAny
         };
     });
 
-    const teamRows=TEAMS.map(name=>({
+    const teamRows=SUBUNITS.map(name=>({
         unit:name,
         level:"TRUNG_DOI",
         score:teamAnnualScores[name],
@@ -987,10 +1031,10 @@ async function loadYearReport() {
         description:
             "Điểm năm được tính bằng trung bình cộng điểm tháng của những tháng có kết quả. "+
             "Tháng không có dữ liệu không đưa vào phép tính. Điểm Đại đội năm là trung bình cộng "+
-            "điểm năm của 3 Trung đội trực thuộc; Trung đội chưa có kết quả năm được tính 0.",
+            "điểm năm của 4 bộ phận trực thuộc; Bộ phận chưa có kết quả năm được tính 0.",
         details:[
             ["Cách tính điểm năm","Trung bình cộng điểm các tháng có kết quả; tháng chưa có dữ liệu không tính."],
-            ["Cách tính Đại đội","Trung bình cộng điểm năm của 3 Trung đội trực thuộc; Trung đội chưa có điểm năm tính 0."]
+            ["Cách tính Đại đội","Trung bình cộng điểm năm của 4 bộ phận trực thuộc; Bộ phận chưa có điểm năm tính 0."]
         ]
     };
 }
@@ -1287,7 +1331,7 @@ function exportCSV() {
         rows.push([
             index+1,
             item.unit,
-            item.level==="DAI_DOI"?"Đại đội":"Trung đội",
+            item.unit==="Tiểu đoàn bộ"?"Tiểu đoàn bộ":item.level==="DAI_DOI"?"Đại đội":item.unit.startsWith("Tiểu đội")?"Tiểu đội hỏa lực":"Trung đội",
             item.score===null?"":Number(item.score).toFixed(2),
             getCountText(item),
             status

@@ -5,7 +5,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#06483e">
-<title>Chấm điểm thi đua | Tiểu đoàn 2</title>
+<title>Chấm điểm thi đua | Tiểu đoàn 8</title>
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -213,7 +213,7 @@ button{cursor:pointer}
  <div class="heading">
   <div>
    <h1><i class="fa-solid fa-clipboard-check"></i> CHẤM ĐIỂM THI ĐUA</h1>
-   <p>Phiếu chấm của Tổ thi đua – áp dụng trực tiếp đối với 09 Trung đội</p>
+   <p>Phiếu chấm của Tổ thi đua – áp dụng trực tiếp đối với 17 đầu mối</p>
   </div>
   <div class="heading-actions">
    <button class="btn" id="printBtn"><i class="fa-solid fa-print"></i> In phiếu</button>
@@ -245,15 +245,31 @@ button{cursor:pointer}
     <div class="field">
      <label>ĐƠN VỊ ĐƯỢC CHẤM</label>
      <select id="unit">
-      <option value="Trung đội 1">Trung đội 1</option>
-      <option value="Trung đội 2">Trung đội 2</option>
-      <option value="Trung đội 3">Trung đội 3</option>
-      <option value="Trung đội 4">Trung đội 4</option>
-      <option value="Trung đội 5">Trung đội 5</option>
-      <option value="Trung đội 6">Trung đội 6</option>
-      <option value="Trung đội 7">Trung đội 7</option>
-      <option value="Trung đội 8">Trung đội 8</option>
-      <option value="Trung đội 9">Trung đội 9</option>
+      <optgroup label="Đại đội 5">
+       <option value="Trung đội 1">Trung đội 1</option>
+       <option value="Trung đội 2">Trung đội 2</option>
+       <option value="Trung đội 3">Trung đội 3</option>
+       <option value="Tiểu đội hỏa lực 1">Tiểu đội hỏa lực 1</option>
+      </optgroup>
+      <optgroup label="Đại đội 6">
+       <option value="Trung đội 4">Trung đội 4</option>
+       <option value="Trung đội 5">Trung đội 5</option>
+       <option value="Trung đội 6">Trung đội 6</option>
+       <option value="Tiểu đội hỏa lực 2">Tiểu đội hỏa lực 2</option>
+      </optgroup>
+      <optgroup label="Đại đội 7">
+       <option value="Trung đội 7">Trung đội 7</option>
+       <option value="Trung đội 8">Trung đội 8</option>
+       <option value="Trung đội 9">Trung đội 9</option>
+       <option value="Tiểu đội hỏa lực 3">Tiểu đội hỏa lực 3</option>
+      </optgroup>
+      <optgroup label="Đại đội 8">
+       <option value="Trung đội 10">Trung đội 10</option>
+       <option value="Trung đội 11">Trung đội 11</option>
+       <option value="Trung đội 12">Trung đội 12</option>
+       <option value="Tiểu đội hỏa lực 4">Tiểu đội hỏa lực 4</option>
+      </optgroup>
+      <option value="Tiểu đoàn bộ">Tiểu đoàn bộ</option>
      </select>
     </div>
     <div class="field">
@@ -274,9 +290,9 @@ button{cursor:pointer}
    <div class="notice" style="margin-top:13px">
     <strong>Quy định chấm điểm:</strong>
     Tổ thi đua là bộ phận duy nhất thực hiện chấm điểm hằng ngày.
-    Chấm trực tiếp 09 Trung đội, không lập phiếu chấm Đại đội.
+    Chấm trực tiếp 12 Trung đội, 4 Tiểu đội hỏa lực và Tiểu đoàn bộ; không lập phiếu chấm Đại đội.
     Điểm tổng hợp phiếu là trung bình cộng 04 mặt công tác.
-    Điểm Đại đội được hệ thống tự động tính từ 03 Trung đội trực thuộc.
+    Điểm Đại đội được hệ thống tự động tính từ 04 bộ phận trực thuộc.
    </div>
   </div>
  </section>
@@ -395,11 +411,11 @@ button{cursor:pointer}
      <strong>Điểm ngày:</strong> Là trung bình cộng điểm của 04 mặt công tác trong phiếu Tổ thi đua.<br>
      <strong>Điểm tuần:</strong> Là trung bình cộng điểm các ngày có chấm trong tuần.<br>
      <strong>Điểm tháng:</strong> Là trung bình cộng điểm các tuần có điểm trong tháng.<br>
-     <strong>Điểm Đại đội:</strong> Là trung bình cộng điểm của 03 Trung đội trực thuộc.
-     Trung đội chưa có điểm được tính là 0; Đại đội luôn chia cho 3.<br><br>
+     <strong>Điểm Đại đội:</strong> Là trung bình cộng điểm của 04 bộ phận trực thuộc.
+     Bộ phận chưa có điểm được tính là 0; Đại đội luôn chia cho 4. Tiểu đoàn bộ tính điểm trực tiếp.<br><br>
      Việc tổng hợp điểm tuần, tháng và xếp hạng được thực hiện tự động
      từ dữ liệu đã lưu trên Google Sheets.
-     Trang này chỉ lập phiếu chấm điểm hằng ngày cho Trung đội.
+     Trang này lập phiếu chấm hằng ngày cho 17 đầu mối trực tiếp.
     </div>
    </div>
   </section>
@@ -434,7 +450,7 @@ button{cursor:pointer}
 <div class="toast" id="toast"></div>
 
 <script>
-const API_URL = 'https://script.google.com/macros/s/AKfycbxrsp-tNuWTejS9UXV4hVLVZmGGfOAeHuMfW9GPh12AQJ9s5ezHJAnhavqe9zwK8uYWPg/exec';
+const API_URL = 'https://script.google.com/macros/s/AKfycbzzTg5txexv2vqqe8CCoyLdHET4jppl3ig0_AOGHb7Jv_HPzTgQ3sjveuO9_Y52s9h5kA/exec';
 const LOCAL_KEY = 'tdkt_records';
 
 const RULES = {
@@ -503,11 +519,7 @@ const DOMAINS=[
  {id:"D",title:"D. CÔNG TÁC KỸ THUẬT",sub:"Vũ khí · Trang bị · Sổ sách · An toàn kỹ thuật",icon:"fa-screwdriver-wrench"}
 ];
 
-const UNITS=[
- "Trung đội 1","Trung đội 2","Trung đội 3",
- "Trung đội 4","Trung đội 5","Trung đội 6",
- "Trung đội 7","Trung đội 8","Trung đội 9"
-];
+const UNITS=["Trung đội 1", "Trung đội 2", "Trung đội 3", "Tiểu đội hỏa lực 1", "Trung đội 4", "Trung đội 5", "Trung đội 6", "Tiểu đội hỏa lực 2", "Trung đội 7", "Trung đội 8", "Trung đội 9", "Tiểu đội hỏa lực 3", "Trung đội 10", "Trung đội 11", "Trung đội 12", "Tiểu đội hỏa lực 4", "Tiểu đoàn bộ"];
 
 const $=id=>document.getElementById(id);
 const fmt=n=>Number(n||0).toFixed(2).replace(".",",");
@@ -871,12 +883,12 @@ function serverToForm(r){
 
 function loadData(d){
  const unitName=String(d.unit||'');
- if(d.method==='duty'||d.level==='company'||unitName.startsWith('Đại đội')){
+ if(d.method==='duty'||(d.level==='company'&&unitName!=='Tiểu đoàn bộ')||unitName.startsWith('Đại đội')){
   toast('Phiếu lịch sử Trực ban/Đại đội được giữ nguyên để bảo toàn dữ liệu, không mở chỉnh sửa tại trang chấm mới.');
   return;
  }
  if(!UNITS.includes(unitName)){
-  toast('Không xác định được Trung đội của phiếu này.');
+  toast('Không xác định được đơn vị của phiếu này.');
   return;
  }
 
@@ -915,7 +927,7 @@ function loadData(d){
  $('comment').value=d.comment||'';
  recalculate();
  selectDomain(null);
- toast('Đã mở phiếu chấm Trung đội.');
+ toast('Đã mở phiếu chấm đơn vị.');
 }
 
 function records(){return serverRecords.length?serverRecords:getLocalRecords();}
@@ -925,7 +937,7 @@ function renderHistory(){
   const method=d.method??d.HINH_THUC;
   const unit=d.unit??d.DON_VI??'';
   const level=d.level??d.CAP_DON_VI??'';
-  return methodFromApi(method)!=='duty'&&!String(unit).startsWith('Đại đội')&&/TRUNG|platoon/i.test(String(level));
+  return methodFromApi(method)!=='duty'&&UNITS.includes(String(unit))&&(/TRUNG|platoon/i.test(String(level))||unit==='Tiểu đoàn bộ');
  });
  $('savedCount').textContent=list.length+' phiếu';
  $('history').innerHTML=list.length?list.slice(0,40).map(d=>{
@@ -1010,7 +1022,7 @@ async function save(){
   return;
  }
  if(!UNITS.includes(d.unit)){
-  toast('Chỉ được lập phiếu chấm cho 09 Trung đội.');
+  toast('Chỉ được lập phiếu chấm cho 17 đầu mối trực tiếp.');
   return;
  }
  if(!d.rater.trim()){

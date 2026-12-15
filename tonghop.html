@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#06483e">
-<title>Thi đua Đại đội | Tiểu đoàn 2</title>
+<title>Thi đua Đại đội | Tiểu đoàn 8</title>
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -345,7 +345,7 @@ tbody tr:hover{background:#fbfdfc}
   <div class="heading">
     <div>
       <h1><i class="fa-solid fa-trophy"></i> THI ĐUA GIỮA CÁC ĐẠI ĐỘI</h1>
-      <p>Tổng hợp điểm, so sánh kết quả và xếp hạng 03 Đại đội trực thuộc Tiểu đoàn </p>
+      <p>Tổng hợp điểm, so sánh kết quả và xếp hạng 04 Đại đội và Tiểu đoàn bộ </p>
     </div>
 
     <div class="actions">
@@ -435,12 +435,12 @@ tbody tr:hover{background:#fbfdfc}
 
     <div class="stat">
       <small>SỐ ĐẠI ĐỘI THAM GIA</small>
-      <strong id="unitCount">03</strong>
-      <em>Đại đội 1, Đại đội 2, Đại đội 3</em>
+      <strong id="unitCount">05</strong>
+      <em>Đại đội 5, 6, 7, 8 và Tiểu đoàn bộ</em>
     </div>
 
     <div class="stat">
-      <small>ĐIỂM TRUNG BÌNH 03 ĐẠI ĐỘI</small>
+      <small>ĐIỂM TRUNG BÌNH 05 ĐẦU MỐI</small>
       <strong id="averageScore">—</strong>
       <em>Thang điểm 10</em>
     </div>
@@ -454,7 +454,7 @@ tbody tr:hover{background:#fbfdfc}
     <div class="stat dark">
       <small>SỐ PHIẾU ĐƯỢC TỔNG HỢP</small>
       <strong id="recordCount">0</strong>
-      <em>Phiếu Tổ thi đua của 09 Trung đội</em>
+      <em>Phiếu Tổ thi đua của 17 đầu mối chấm trực tiếp</em>
     </div>
 
   </section>
@@ -468,9 +468,9 @@ tbody tr:hover{background:#fbfdfc}
 
     <div class="rank-intro">
       <strong>Phạm vi xếp hạng:</strong>
-      Chỉ gồm Đại đội 1, Đại đội 2 và Đại đội 3.
-      Điểm mỗi Đại đội được tổng hợp từ 03 Trung đội trực thuộc.
-      Trung đội chưa có điểm được tính bằng 0 khi tính điểm Đại đội.
+      Gồm Đại đội 5, 6, 7, 8 và Tiểu đoàn bộ (chấm trực tiếp).
+      Điểm mỗi Đại đội được tổng hợp từ 04 bộ phận trực thuộc.
+      Bộ phận chưa có điểm được tính bằng 0 khi tính điểm Đại đội.
     </div>
 
     <div class="company-grid" id="companyGrid">
@@ -491,15 +491,16 @@ tbody tr:hover{background:#fbfdfc}
           <tr>
             <th style="width:65px">THỨ HẠNG</th>
             <th>ĐẠI ĐỘI</th>
-            <th class="num">TRUNG ĐỘI 1</th>
-            <th class="num">TRUNG ĐỘI 2</th>
-            <th class="num">TRUNG ĐỘI 3</th>
-            <th class="num">TỔNG ĐIỂM ĐẠI ĐỘI</th>
+            <th class="num">TRUNG ĐỘI THỨ 1</th>
+            <th class="num">TRUNG ĐỘI THỨ 2</th>
+            <th class="num">TRUNG ĐỘI THỨ 3</th>
+            <th class="num">TIỂU ĐỘI HỎA LỰC</th>
+            <th class="num">ĐIỂM TỔNG HỢP</th>
             <th>TRẠNG THÁI</th>
           </tr>
         </thead>
         <tbody id="rankingBody">
-          <tr><td colspan="7" class="loading">Đang tải dữ liệu...</td></tr>
+          <tr><td colspan="8" class="loading">Đang tải dữ liệu...</td></tr>
         </tbody>
       </table>
     </div>
@@ -517,12 +518,12 @@ tbody tr:hover{background:#fbfdfc}
         <br>
 
         <strong>2. Điểm Đại đội trong ngày:</strong>
-        Lấy tổng điểm của 03 Trung đội trực thuộc chia cho 3.
-        Trung đội chưa có điểm được tính là 0 điểm.
+        Lấy tổng điểm của 04 bộ phận trực thuộc chia cho 4.
+        Bộ phận chưa có điểm được tính là 0 điểm.
         <br>
 
         <strong>3. Điểm tuần:</strong>
-        Lấy trung bình cộng điểm Đại đội của các ngày có điểm trong tuần.
+        Tính trung bình các ngày có điểm của từng bộ phận, sau đó tổng hợp điểm Đại đội chia 4. Tiểu đoàn bộ lấy điểm trực tiếp.
         <br>
 
         <strong>4. Điểm tháng:</strong>
@@ -567,7 +568,7 @@ tbody tr:hover{background:#fbfdfc}
   </section>
 
   <div class="footer">
-    ★　SƯ ĐOÀN 209　★　|　HỆ THỐNG THI ĐUA QUYẾT THẮNG
+    ★　SƯ ĐOÀN 325　★　|　HỆ THỐNG THI ĐUA QUYẾT THẮNG
   </div>
 
 </main>
@@ -575,25 +576,12 @@ tbody tr:hover{background:#fbfdfc}
 <div class="toast" id="toast"></div>
 
 <script>
-const API_URL = "https://script.google.com/macros/s/AKfycbxrsp-tNuWTejS9UXV4hVLVZmGGfOAeHuMfW9GPh12AQJ9s5ezHJAnhavqe9zwK8uYWPg/exec";
+const API_URL = "https://script.google.com/macros/s/AKfycbzzTg5txexv2vqqe8CCoyLdHET4jppl3ig0_AOGHb7Jv_HPzTgQ3sjveuO9_Y52s9h5kA/exec";
 
 const $ = id => document.getElementById(id);
 const fmt = n => Number(n || 0).toFixed(2).replace(".", ",");
 
-const COMPANIES = [
-  {
-    name:"Đại đội 1",
-    platoons:["Trung đội 1","Trung đội 2","Trung đội 3"]
-  },
-  {
-    name:"Đại đội 2",
-    platoons:["Trung đội 4","Trung đội 5","Trung đội 6"]
-  },
-  {
-    name:"Đại đội 3",
-    platoons:["Trung đội 7","Trung đội 8","Trung đội 9"]
-  }
-];
+const COMPANIES = [{"name": "Đại đội 5", "platoons": ["Trung đội 1", "Trung đội 2", "Trung đội 3", "Tiểu đội hỏa lực 1"]}, {"name": "Đại đội 6", "platoons": ["Trung đội 4", "Trung đội 5", "Trung đội 6", "Tiểu đội hỏa lực 2"]}, {"name": "Đại đội 7", "platoons": ["Trung đội 7", "Trung đội 8", "Trung đội 9", "Tiểu đội hỏa lực 3"]}, {"name": "Đại đội 8", "platoons": ["Trung đội 10", "Trung đội 11", "Trung đội 12", "Tiểu đội hỏa lực 4"]}, {"name": "Tiểu đoàn bộ", "platoons": ["Tiểu đoàn bộ"]}];
 
 let allRecords = [];
 let period = "day";
@@ -809,11 +797,8 @@ function scorerOf(r){
 }
 
 function isNewScoringRecord(r){
-  // Chỉ nhận phiếu Trung đội do Tổ thi đua chấm.
-  // Phiếu Trực ban cũ và phiếu Đại đội cũ không được tính.
-  return getRecordLevel(r) === "platoon" &&
-         getRecordMethod(r) === "inspection" &&
-         /^Trung đội\s*[1-9]$/i.test(getRecordUnit(r));
+  const unit=getRecordUnit(r), level=getRecordLevel(r);
+  return getRecordMethod(r)==="inspection" && !!getCompanyForPlatoon(unit) && (unit==="Tiểu đoàn bộ" ? level==="company" : level==="platoon");
 }
 
 function getCompanyForPlatoon(unit){
@@ -954,7 +939,7 @@ async function loadData(){
     '<div class="loading"><i class="fa-solid fa-spinner fa-spin"></i> Đang kết nối Google Sheets...</div>';
 
   $("rankingBody").innerHTML =
-    '<tr><td colspan="7" class="loading">Đang tải dữ liệu...</td></tr>';
+    '<tr><td colspan="8" class="loading">Đang tải dữ liệu...</td></tr>';
 
   $("recordsBody").innerHTML =
     '<tr><td colspan="7" class="loading">Đang tải dữ liệu...</td></tr>';
@@ -992,7 +977,7 @@ async function loadData(){
       `<div class="empty">Không tải được dữ liệu: ${esc(err.message)}</div>`;
 
     $("rankingBody").innerHTML =
-      `<tr><td colspan="7" class="empty">Kiểm tra URL triển khai và quyền truy cập Web App.<br>${esc(err.message)}</td></tr>`;
+      `<tr><td colspan="8" class="empty">Kiểm tra URL triển khai và quyền truy cập Web App.<br>${esc(err.message)}</td></tr>`;
 
     $("recordsBody").innerHTML =
       '<tr><td colspan="7" class="empty">Không có dữ liệu do kết nối thất bại.</td></tr>';
@@ -1005,8 +990,8 @@ async function loadData(){
  * Tạo dữ liệu điểm theo ngày.
  * Mỗi ngày:
  * - Tìm điểm của từng Trung đội.
- * - Điểm Đại đội = (Trung đội 1 + Trung đội 2 + Trung đội 3) / 3.
- * - Trung đội chưa có điểm được tính bằng 0.
+ * - Điểm Đại đội = tổng điểm 4 bộ phận / 4; Tiểu đoàn bộ chấm trực tiếp.
+ * - Bộ phận chưa có điểm được tính bằng 0.
  */
 function buildDailyCompanyScores(records){
   const daily = {};
@@ -1056,7 +1041,7 @@ function buildDailyCompanyScores(records){
 
     const total = company.platoons.reduce(
       (sum,unit)=>sum+platoonScores[unit],0
-    )/3;
+    )/company.platoons.length;
 
     if(!result[item.company]) result[item.company] = {};
 
@@ -1253,15 +1238,19 @@ function aggregate(){
       (sum,r)=>sum+bonusOf(r),0
     );
 
-    let platoonScores = calculated.platoons || {};
-
-    if(period === "day"){
-      company.platoons.forEach(unit=>{
-        if(platoonScores[unit] === undefined){
-          platoonScores[unit] = 0;
-        }
-      });
+    const platoonScores = {};
+    for(const unit of company.platoons){
+      const daily={};
+      for(const [date, item] of Object.entries(companyDaily)){
+        const rs=item.records.filter(r=>getRecordUnit(r)===unit);
+        if(rs.length) daily[date]={date,score:average(rs.map(scoreOf)),records:rs,platoons:{}};
+      }
+      const child=calculateCompany(unit,daily);
+      if(child.score!==null) platoonScores[unit]=child.score;
     }
+    const hasAny=Object.keys(platoonScores).length>0;
+    calculated.score=hasAny ? company.platoons.reduce((sum,u)=>sum+(platoonScores[u]??0),0)/company.platoons.length : null;
+    calculated.ready=hasAny;
 
     return {
       name:company.name,
@@ -1297,7 +1286,7 @@ function render(){
 
   const avgScore = average(ranked.map(x=>x.score));
 
-  $("unitCount").textContent = "03";
+  $("unitCount").textContent = "05";
   $("averageScore").textContent =
     avgScore === null ? "—" : fmt(avgScore);
 
@@ -1409,7 +1398,7 @@ function renderRankingTable(rows){
       ? '<span class="status">Có kết quả</span>'
       : '<span class="status wait">Chưa có điểm</span>';
 
-    const platoonCells = x.platoons.map(unit=>{
+    const platoonCells = x.name === "Tiểu đoàn bộ" ? '<td colspan="4" class="num">Chấm trực tiếp</td>' : x.platoons.map(unit=>{
       const value = x.platoonScores[unit];
       return `<td class="num">${value === undefined ? "0,00" : fmt(value)}</td>`;
     }).join("");
@@ -1429,7 +1418,7 @@ function renderRankingTable(rows){
 
   if(!sorted.length){
     $("rankingBody").innerHTML =
-      '<tr><td colspan="7" class="empty">Chưa có dữ liệu.</td></tr>';
+      '<tr><td colspan="8" class="empty">Chưa có dữ liệu.</td></tr>';
   }
 }
 

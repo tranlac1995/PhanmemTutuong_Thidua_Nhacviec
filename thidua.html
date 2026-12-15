@@ -408,8 +408,8 @@ img.emblem {
     <nav class="menu">
       <a class="active" href="index.html"><i class="fa-solid fa-house"></i>Trang chủ</a>
       <a href="cham-diem.html"><i class="fa-regular fa-clipboard"></i>Chấm điểm thi đua</a>
-      <a href="tonghop.html?level=DAI_DOI"><i class="fa-solid fa-building"></i>Thi đua cấp đại đội</a>
-      <a href="tonghop.html?level=TRUNG_DOI"><i class="fa-solid fa-people-group"></i>Thi đua cấp trung đội</a>
+      <a href="tonghop.html?level=DAI_DOI"><i class="fa-solid fa-building"></i>Thi đua cấp Tiểu đoàn</a>
+      <a href="trungdoi.html?level=TRUNG_DOI"><i class="fa-solid fa-people-group"></i>Thi đua Trung đội, Tiểu đội</a>
       <a href="xephang.html"><i class="fa-solid fa-trophy"></i>Bảng xếp hạng</a>
       <a href="baocao.html"><i class="fa-solid fa-chart-column"></i>Tổng hợp báo cáo</a>
       <a href="lichsu.html"><i class="fa-regular fa-clock"></i>Lịch sử chấm điểm</a>
@@ -500,14 +500,14 @@ img.emblem {
 
         <a class="quick-card" href="tonghop.html?level=DAI_DOI">
           <div class="qicon"><i class="fa-solid fa-building-columns"></i></div>
-          <strong>Thi đua cấp<br>đại đội</strong>
+          <strong>Thi đua cấp<br>Tiểu đoàn</strong>
           <small>Theo dõi kết quả</small>
           <span class="go"><i class="fa-solid fa-chevron-right"></i></span>
         </a>
 
         <a class="quick-card" href="trungdoi.html?level=TRUNG_DOI">
           <div class="qicon"><i class="fa-solid fa-people-group"></i></div>
-          <strong>Thi đua cấp<br>trung đội</strong>
+          <strong>Thi đua Trung đội,<br>Tiểu đội</strong>
           <small>Theo dõi kết quả</small>
           <span class="go"><i class="fa-solid fa-chevron-right"></i></span>
         </a>
@@ -604,9 +604,9 @@ img.emblem {
    KẾT NỐI GOOGLE APPS SCRIPT
 ===================================================== */
 
-const API_URL = "https://script.google.com/macros/s/AKfycbxrsp-tNuWTejS9UXV4hVLVZmGGfOAeHuMfW9GPh12AQJ9s5ezHJAnhavqe9zwK8uYWPg/exec";
+const API_URL = "https://script.google.com/macros/s/AKfycbzzTg5txexv2vqqe8CCoyLdHET4jppl3ig0_AOGHb7Jv_HPzTgQ3sjveuO9_Y52s9h5kA/exec";
 
-const CACHE_KEY = "THI_DUA_DASHBOARD_CACHE_V2";
+const CACHE_KEY = "THI_DUA_DASHBOARD_CACHE_TD8_V1";
 const CACHE_TIME = 60 * 1000;
 
 const $ = id => document.getElementById(id);
@@ -927,7 +927,8 @@ function getValidRecords() {
     .filter(record =>
       record.date &&
       record.unit &&
-      record.level === "TRUNG_DOI" &&
+      (record.level === "TRUNG_DOI" || record.unit === "Tiểu đoàn bộ") &&
+      getPlatoonNumber(record.unit) > 0 &&
       record.score !== null
     );
 }
@@ -1060,8 +1061,7 @@ async function loadDashboard() {
 
   try {
     const listResult = await apiGet("list", {
-      method: "TO_THI_DUA",
-      level: "TRUNG_DOI"
+      method: "TO_THI_DUA"
     });
 
     recordsData = listResult.data || [];
@@ -1115,7 +1115,7 @@ function renderDashboard() {
       : `${formatNumber(average)} <small>điểm</small>`;
 
   $("averageText").textContent =
-    `${ranking.length} đại đội, tính cả đơn vị 0 điểm`;
+    `${ranking.length} đầu mối, tính cả đơn vị 0 điểm`;
 
   if (ranking.length) {
     const leader = ranking[0];
@@ -1180,7 +1180,7 @@ function updateActivityStats(mode) {
   });
 
   const touchedUnits = new Set(
-    filtered.map(record => record.unit).filter(Boolean)
+    filtered.map(record => { const n = getPlatoonNumber(record.unit); return n === 17 ? "Tiểu đoàn bộ" : n >= 13 ? "Đại đội " + (n - 8) : n > 0 ? "Đại đội " + (5 + Math.floor((n-1)/3)) : ""; }).filter(name => getCompanyNames().includes(name))
   );
 
   const total = getCompanyNames().length;
@@ -1194,12 +1194,12 @@ function updateActivityStats(mode) {
   $("progressBar").style.width = `${percent}%`;
 
   $("progressText").textContent =
-    `${Math.round(percent)}% đại đội có phiếu chấm`;
+    `${Math.round(percent)}% đầu mối có phiếu chấm`;
 
   $("unscoredText").textContent =
     unscored
       ? "Còn đơn vị chưa có phiếu chấm"
-      : "Tất cả đại đội đã có phiếu chấm";
+      : "Tất cả đầu mối đã có phiếu chấm";
 }
 
 /* =====================================================
@@ -1248,7 +1248,9 @@ function average(values) {
 
 function getPlatoonNumber(unitName) {
   const match = String(unitName || "").match(/trung\s*đội\s*(\d+)/i);
-  return match ? Number(match[1]) : 0;
+  if (match && Number(match[1]) >= 1 && Number(match[1]) <= 12) return Number(match[1]);
+  const fire = String(unitName || "").match(/^Tiểu đội hỏa lực ([1-4])$/i);
+  return fire ? 12 + Number(fire[1]) : unitName === "Tiểu đoàn bộ" ? 17 : 0;
 }
 
 function getPlatoonRecords(records, platoonNumber) {
@@ -1299,17 +1301,19 @@ function getPlatoonWeeklyScore(records, platoonNumber, week, month, year) {
 function getOverallCompanyAverage(platoonScores) {
   const companyScores = [];
 
-  for (let company = 0; company < 3; company++) {
+  for (let company = 0; company < 4; company++) {
     const firstPlatoon = company * 3 + 1;
     const scores = [
       platoonScores[firstPlatoon] ?? 0,
       platoonScores[firstPlatoon + 1] ?? 0,
-      platoonScores[firstPlatoon + 2] ?? 0
+      platoonScores[firstPlatoon + 2] ?? 0,
+      platoonScores[13 + company] ?? 0
     ];
 
     companyScores.push(average(scores));
   }
 
+  companyScores.push(platoonScores[17] ?? 0);
   return average(companyScores) ?? 0;
 }
 
@@ -1329,7 +1333,7 @@ function getDailyChartData() {
 
     const platoonScores = {};
 
-    for (let platoon = 1; platoon <= 9; platoon++) {
+    for (let platoon = 1; platoon <= 17; platoon++) {
       platoonScores[platoon] =
         getPlatoonDailyScore(records, platoon, date) ?? 0;
     }
@@ -1359,7 +1363,7 @@ function getMonthlyChartData() {
 
     const platoonScores = {};
 
-    for (let platoon = 1; platoon <= 9; platoon++) {
+    for (let platoon = 1; platoon <= 17; platoon++) {
       platoonScores[platoon] =
         getPlatoonWeeklyScore(
           records,
@@ -1394,7 +1398,7 @@ function getYearChartData() {
     const totalWeeks = competitionWeekCount(currentYear, month);
     const platoonScores = {};
 
-    for (let platoon = 1; platoon <= 9; platoon++) {
+    for (let platoon = 1; platoon <= 17; platoon++) {
       const completedWeekScores = [];
 
       for (let week = 1; week <= totalWeeks; week++) {
@@ -1447,7 +1451,7 @@ function renderChart() {
     data: {
       labels: chartData.labels,
       datasets: [{
-        label: "Điểm trung bình các đại đội",
+        label: "Điểm trung bình 5 đầu mối",
         data: chartData.values,
         borderColor: "#16845b",
         backgroundColor: "rgba(33,153,105,.12)",
